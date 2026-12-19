@@ -224,7 +224,7 @@ class Studio:
             except PublishError as exc:
                 raise StudioError(str(exc), 422, code="publish_error") from exc
 
-    # --- Preview assets: served from the live project (never from dist) ----
+    # --- Preview assets: served from the live project (never from docs) ----
     def preview_asset(self, relative: str) -> Optional[Tuple[bytes, str]]:
         relative = unquote(relative).replace("\\", "/")
         if relative.startswith("assets/") or relative in ("feed.xml",):
