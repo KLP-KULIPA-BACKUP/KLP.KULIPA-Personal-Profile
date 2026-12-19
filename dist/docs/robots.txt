@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://klp-kulipa-backup.github.io/KLP.KULIPA-Personal-Profile/sitemap.xml

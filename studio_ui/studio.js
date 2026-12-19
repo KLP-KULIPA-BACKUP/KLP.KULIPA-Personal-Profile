@@ -786,7 +786,7 @@
       </div>
       <div class="pub-card">
         <div class="pub-card-head"><span class="pub-step">2</span><h3>生成静态网页</h3><span class="pub-badge is-ok">自动</span></div>
-        <p>发布时会在本机 <code>dist/</code> 重建完整站点：首页、目录、INTJ 板块、单篇阅读页、搜索与 RSS。</p>
+        <p>发布时会在本机 <code>dist/docs/</code> 重建完整站点：首页、目录、INTJ 板块、单篇阅读页、搜索与 RSS。</p>
         <p class="pub-note">当前已发布 ${publishedCount} 篇，草稿 ${state.posts.length - publishedCount} 篇。</p>
       </div>
       <div class="pub-card">

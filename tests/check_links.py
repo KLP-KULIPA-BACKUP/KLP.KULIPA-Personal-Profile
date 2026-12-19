@@ -1,7 +1,7 @@
 import io, re
 from pathlib import Path
 
-dist = Path('E:/KLP.KULIPA/dist')
+dist = Path('E:/KLP.KULIPA/dist/docs')
 broken = []
 total = 0
 pat = re.compile(r'href="(notes/[^"]+|intj/[^"]+)/index\.html"')

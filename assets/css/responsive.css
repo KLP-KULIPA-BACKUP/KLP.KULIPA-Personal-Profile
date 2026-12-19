@@ -66,7 +66,7 @@
   .home-about-grid { grid-template-columns: 1fr; gap: 22px; }
   .home-about-mark { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
   .home-about-mark .eyebrow { margin: 0; }
-  .about-stamp .tulip { width: 46px; height: 58px; }
+  .about-stamp .creeper { width: 46px; height: 46px; }
   .home-about-copy { padding-left: 0; padding-top: 25px; border-left: 0; border-top: 1px solid var(--line); }
   .home-about-copy h2 { max-width: 24em; }
   .home-about-copy p { max-width: 44em; }
@@ -120,7 +120,7 @@
   .hero-portrait { justify-self: center; max-width: 242px; margin-top: 2px; padding-top: 0; }
   .portrait-orbit { width: min(100%, 224px); margin-bottom: 21px; }
   .portrait-seal { width: 52px; height: 52px; }
-  .portrait-seal .tulip { width: 23px; height: 30px; }
+  .portrait-seal .creeper { width: 23px; height: 23px; }
   .portrait-name { font-size: 22px; }
   .portrait-role { font-size: 10px; letter-spacing: 0.125em; }
   .portrait-note { margin-top: 9px; font-size: 14.5px; }
@@ -181,7 +181,7 @@
   .list-closing { padding-bottom: 64px; }
   .list-closing-inner { gap: 15px 20px; }
   .list-closing-inner > div { flex-basis: calc(100% - 70px); }
-  .closing-mark .tulip { width: 38px; height: 48px; }
+  .closing-mark .creeper { width: 38px; height: 38px; }
   .archive-hero { padding-top: 10px; padding-bottom: 8px; }
   .archive-hero::before { top: -200px; right: -280px; width: 620px; height: 620px; }
   .archive-hero::after { top: -110px; right: -140px; width: 340px; height: 340px; }
@@ -212,7 +212,7 @@
   .axis-heading h2 { font-size: clamp(38px, 10.4vw, 52px); gap: 3px 12px; letter-spacing: 0.03em; }
   .axis-lead { padding-left: 15px; font-size: 14.8px; line-height: 1.9; }
   .archive-epilogue { margin-top: 49px; padding: 24px 21px 26px; gap: 15px 16px; }
-  .epilogue-flower .tulip { width: 44px; height: 56px; }
+  .epilogue-flower .creeper { width: 44px; height: 44px; }
   .archive-epilogue > div:nth-child(2) { flex: 1 1 calc(100% - 70px); }
   .epilogue-quote { font-size: clamp(21px, 5.2vw, 27px); line-height: 1.67; margin-bottom: 11px; }
   .archive-epilogue .text-link { margin-left: 0; }
@@ -253,7 +253,7 @@
   .reader-enter kbd { display: none; }
   .article-tags { margin-top: 17px; }
   .sample-note { padding: 14px 16px 15px; gap: 11px; margin-bottom: 29px; }
-  .sample-note-mark .tulip { width: 22px; height: 28px; }
+  .sample-note-mark .creeper { width: 22px; height: 22px; }
   .sample-note p { font-size: 12.8px; line-height: 1.82; }
   .article-prose { font-size: var(--reader-size, 18px); line-height: 1.99; letter-spacing: 0.012em; overflow-wrap: anywhere; }
   .article-prose p { margin-bottom: 1.48em; }
@@ -292,7 +292,7 @@
   .reader-exit { height: 34px; padding: 0 10px 0 8px; gap: 4px; font-size: 11.5px; }
   .reader-exit kbd { display: none; }
   .reader-bar-title { gap: 6px; }
-  .reader-bar-flower .tulip { width: 16px; height: 21px; }
+  .reader-bar-flower .creeper { width: 16px; height: 16px; }
   .reader-bar-text { font-size: 13px; }
   .reader-bar-actions { gap: 4px; }
   .reader-percent { min-width: 34px; padding-right: 2px; font-size: 15px; }
@@ -306,7 +306,7 @@
   .shell { width: min(100% - 40px, 1240px); }
   .header-inner { width: min(100% - 32px, 1320px); gap: 6px; }
   .brand { gap: 8px; }
-  .brand-tulip { width: 21px; height: 27px; }
+  .brand-creeper { width: 21px; height: 21px; }
   .brand-cn { font-size: 17px; letter-spacing: 0.035em; }
   .brand-dot { font-size: 25px; }
   .brand-en { font-size: 10.5px; letter-spacing: 0.12em; }
@@ -362,7 +362,7 @@
   .axis-latest-label { font-size: 10px; }
   .home-about { padding-top: 56px; padding-bottom: 58px; }
   .home-about-mark { flex-wrap: wrap; gap: 13px 17px; }
-  .about-stamp .tulip { width: 41px; height: 52px; }
+  .about-stamp .creeper { width: 41px; height: 41px; }
   .about-stamp > span { padding-left: 12px; font-size: 11px; }
   .home-about-copy { padding-top: 21px; }
   .home-about-copy h2 { font-size: clamp(28px, 7.7vw, 36px); margin-bottom: 16px; }
@@ -373,7 +373,7 @@
   .page-hero-aside > p { font-size: 15px; line-height: 1.95; }
   .page-hero-foot { font-size: 10.5px; letter-spacing: 0.065em; margin-top: 27px; }
   .page-hero-foot > span:not(:first-child):not(.page-hero-flower)::before { margin: 0 7px; }
-  .page-hero-flower .tulip { width: 19px; height: 25px; }
+  .page-hero-flower .creeper { width: 19px; height: 19px; }
   .page-tags { gap: 7px 9px; }
   .page-tags-label { font-size: 10.5px; }
   .page-tags li { padding: 2px 9px; font-size: 11px; }
@@ -414,7 +414,7 @@
   .about-lead { font-size: 16px; }
   .about-portrait-frame { width: min(100%, 174px); padding: 9px; }
   .about-seal { width: 48px; height: 48px; }
-  .about-seal .tulip { width: 21px; height: 27px; }
+  .about-seal .creeper { width: 21px; height: 21px; }
   .about-portrait figcaption { margin-top: 19px; }
   .about-prose { font-size: 16.7px; line-height: 2.04; }
   .about-pillars-head h2 { font-size: clamp(28px, 7.7vw, 37px); }
@@ -446,7 +446,7 @@
   .takeaway p { font-size: 18px; }
   .sample-note { padding: 13px 14px 14px; gap: 10px; }
   .sample-note strong span { display: block; margin-left: 0; margin-top: 1px; font-size: 11px; }
-  .notfound-flower .tulip { width: 49px; height: 62px; }
+  .notfound-flower .creeper { width: 49px; height: 49px; }
   .notfound-main .eyebrow { margin-bottom: 19px; font-size: 10.5px; }
   .notfound-inner > p:not(.eyebrow) { font-size: 15px; margin-bottom: 29px; }
   .notfound-actions { gap: 15px 22px; }

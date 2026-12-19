@@ -10,27 +10,23 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .content_store import AXES, AXIS_META, COLUMN_LABELS, Post, load_site, normalize_post_payload, published_posts, sort_posts
-from .markdown import reading_minutes, render_markdown
+from .markdown import plain_text, reading_minutes, render_markdown
 
 E = lambda value: html.escape(str(value), quote=True)
 TODAY = date.today
-TULIP_GRID = [
-    "..L.....D..",
-    "..LL...DD..",
-    "..LLL.DDD..",
-    ".RRRRRRRRR.",
-    ".RRRRRRRRR.",
-    "..RRRRRRR..",
-    "..RRRRRRR..",
-    "...RRRRR...",
-    "....RRR....",
-    ".....G.....",
-    "..H..G..H..",
-    ".HHH.G.HHH.",
-    "..HHHGHHH..",
-    "...H.G.H...",
+CREEPER_GRID = [
+    "EEEEEEEEEE",
+    "EGGGGGGGGE",
+    "EGGGGGGGGE",
+    "EGGBBBBBGE",
+    "EGBBBBBBBE",
+    "EGBBGGBBBE",
+    "EGBBBBBBBE",
+    "EGGBBBBBGE",
+    "EGGGGGGGGE",
+    "EEEEEEEEEE",
 ]
-TULIP_COLORS = {"L": "#D98769", "R": "#B8553C", "D": "#96412F", "G": "#2F5B4B", "H": "#4C7D68"}
+CREEPER_COLORS = {"E": "#376f24", "G": "#7ac74f", "B": "#181812"}
 
 ICONS = {
     "search": '<circle cx="11" cy="11" r="6.8"/><path d="m16 16 4.6 4.6"/>',
@@ -47,6 +43,7 @@ ICONS = {
     "calendar": '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3.5V7M16 3.5V7"/>',
     "check": '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     "upload": '<path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2"/>',
+    "download": '<path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17.5v1.8A1.7 1.7 0 0 0 5.7 21h12.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/>',
     "external": '<path d="M14 4h6v6M20 4l-9 9M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>',
     "plus": '<path d="M12 5v14M5 12h14"/>',
     "trash": '<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',
@@ -63,28 +60,28 @@ def icon(name: str, cls: str = "", size: int = 20) -> str:
     )
 
 
-def tulip_svg(cls: str = "", label: str = "") -> str:
+def creeper_svg(cls: str = "", label: str = "") -> str:
     rects: List[str] = []
-    for y, row in enumerate(TULIP_GRID):
+    for y, row in enumerate(CREEPER_GRID):
         for x, char in enumerate(row):
-            if char in TULIP_COLORS:
-                rects.append(f'<rect x="{x}" y="{y}" width="1.02" height="1.02" fill="{TULIP_COLORS[char]}"/>')
+            if char in CREEPER_COLORS:
+                rects.append(f'<rect x="{x}" y="{y}" width="1.02" height="1.02" fill="{CREEPER_COLORS[char]}"/>')
     aria = f' role="img" aria-label="{E(label)}"' if label else ' aria-hidden="true"'
-    return f'<svg class="tulip {cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 14" shape-rendering="crispEdges"{aria}>' + "".join(rects) + "</svg>"
+    return f'<svg class="creeper {cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" shape-rendering="crispEdges"{aria}>' + "".join(rects) + "</svg>"
 
 
-def tulip_static_svg(favicon: bool = False) -> str:
+def creeper_static_svg(favicon: bool = False) -> str:
     rects: List[str] = []
-    for y, row in enumerate(TULIP_GRID):
+    for y, row in enumerate(CREEPER_GRID):
         for x, char in enumerate(row):
-            if char in TULIP_COLORS:
-                rects.append(f'<rect x="{x}" y="{y}" width="1.02" height="1.02" fill="{TULIP_COLORS[char]}"/>')
+            if char in CREEPER_COLORS:
+                rects.append(f'<rect x="{x}" y="{y}" width="1.02" height="1.02" fill="{CREEPER_COLORS[char]}"/>')
     if favicon:
-        inner = '<rect x="-1.15" y="-1.4" width="13.3" height="16.8" rx="3.2" fill="#F4F0E6"/>' + "".join(rects)
-        view = "-1.15 -1.4 13.3 16.8"
+        inner = '<rect x="-1.4" y="-1.4" width="12.8" height="12.8" rx="3.2" fill="#f3f6fb"/>' + "".join(rects)
+        view = "-1.4 -1.4 12.8 12.8"
     else:
         inner = "".join(rects)
-        view = "0 0 11 14"
+        view = "0 0 10 10"
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" shape-rendering="crispEdges">{inner}</svg>\n'
@@ -161,6 +158,7 @@ def head_html(
     meta.append(early)
     meta.append(f'<script src="{root}assets/data/search-index.js" defer></script>')
     meta.append(f'<script src="{root}assets/js/site.js" defer></script>')
+    meta.append(f'<script src="{root}assets/js/export.js" defer></script>')
     return (
         f'<!doctype html>\n<html lang="zh-CN" data-theme="paper" data-page="{E(page)}" data-root="{root}">\n<head>\n'
         + "\n".join(m for m in meta if m)
@@ -179,7 +177,7 @@ def brand_html(root: str, site: Dict[str, Any], cls: str = "") -> str:
         markup = f'<span class="brand-cn">{E(name)}</span>'
     return (
         f'<a class="brand {cls}" href="{root}index.html" aria-label="{E(name)} · 首页">'
-        + tulip_svg("brand-tulip")
+        + creeper_svg("brand-creeper")
         + f'<span class="brand-word">{markup}</span></a>'
     )
 
@@ -433,7 +431,7 @@ def render_home(site: Dict[str, Any], posts: Sequence[Post]) -> str:
         feature_pin = '<span class="feature-pin">置顶</span>' if featured.featured else '<span class="feature-pin">近期</span>'
         feature_html = f'''
       <article class="feature-card" data-post="{E(featured.slug)}">
-        <div class="feature-watermark" aria-hidden="true">{tulip_svg("")}</div>
+        <div class="feature-watermark" aria-hidden="true">{creeper_svg("")}</div>
         <div class="feature-top">
           <div class="feature-flags">{feature_pin}{feature_sample}</div>
           <div class="feature-meta"><time datetime="{E(featured.date)}">{fmt_date(featured.date)}</time><span>阅读约 {featured.minutes} 分钟</span></div>
@@ -508,7 +506,7 @@ def render_home(site: Dict[str, Any], posts: Sequence[Post]) -> str:
               <img src="assets/img/avatar-320.webp" width="320" height="320" alt="苦力怕.KULIPA 的像素头像：深蓝底上的青色荧光建筑师面孔" fetchpriority="high">
             </picture>
           </div>
-          <span class="portrait-seal" aria-hidden="true">{tulip_svg("")}</span>
+          <span class="portrait-seal" aria-hidden="true">{creeper_svg("")}</span>
         </div>
         <div class="portrait-caption">
           <span class="portrait-name">{E(site["name"])}</span>
@@ -558,7 +556,7 @@ def render_home(site: Dict[str, Any], posts: Sequence[Post]) -> str:
     <div class="shell home-about-grid">
       <div class="home-about-mark">
         <span class="eyebrow"><span>关于这里</span><span class="eyebrow-en">ABOUT</span></span>
-        <div class="about-stamp" aria-hidden="true">{tulip_svg("")}<span>KULIPA<br>FIG. 01</span></div>
+        <div class="about-stamp" aria-hidden="true">{creeper_svg("")}<span>KULIPA<br>FIG. 01</span></div>
       </div>
       <div class="home-about-copy">
         <h2 id="home-about-title">{E(site["aboutTitle"])}</h2>
@@ -584,7 +582,7 @@ def render_notes(site: Dict[str, Any], posts: Sequence[Post]) -> str:
     notes = sort_posts([p for p in posts if p.column == "notes"])
     rows = "".join(entry_row_html(p, root, idx + 1) for idx, p in enumerate(notes))
     if not rows:
-        rows = '''<div class="empty-state"><span class="empty-tulip" aria-hidden="true">✿</span><h2>这一页正等着第一篇手记。</h2><p>在本地打开写作台，写下一点什么，它就会出现在这里。</p></div>'''
+        rows = '''<div class="empty-state"><span class="empty-creeper" aria-hidden="true">✿</span><h2>这一页正等着第一篇手记。</h2><p>在本地打开写作台，写下一点什么，它就会出现在这里。</p></div>'''
     tag_counts: Dict[str, int] = {}
     for p in notes:
         for t in p.tags:
@@ -608,7 +606,7 @@ def render_notes(site: Dict[str, Any], posts: Sequence[Post]) -> str:
           {tags_block}
         </div>
       </div>
-      <div class="page-hero-foot"><span>共 {len(notes):02d} 篇公开手记</span><span>按时间由近及远</span><span class="page-hero-flower" aria-hidden="true">{tulip_svg("")}</span></div>
+      <div class="page-hero-foot"><span>共 {len(notes):02d} 篇公开手记</span><span>按时间由近及远</span><span class="page-hero-flower" aria-hidden="true">{creeper_svg("")}</span></div>
     </div>
   </section>
   <section class="archive-list" aria-label="手记列表">
@@ -616,7 +614,7 @@ def render_notes(site: Dict[str, Any], posts: Sequence[Post]) -> str:
   </section>
   <section class="list-closing">
     <div class="shell list-closing-inner">
-      <span class="closing-mark" aria-hidden="true">{tulip_svg("")}</span>
+      <span class="closing-mark" aria-hidden="true">{creeper_svg("")}</span>
       <div><h2>三段时间，继续往下读。</h2><p>在手记之外，INTJ 档案按过去、当下与未来归档，每一则都留下一点可以带走的东西。</p></div>
       <a class="button button-solid" href="intj.html"><span>进入 INTJ 档案</span>{icon("arrow-right", "", 18)}</a>
     </div>
@@ -641,7 +639,7 @@ def render_intj(site: Dict[str, Any], posts: Sequence[Post]) -> str:
         if items:
             rows = "".join(entry_row_html(p, root, idx + 1) for idx, p in enumerate(items))
         else:
-            rows = f'<div class="empty-state axis-empty"><span class="empty-tulip" aria-hidden="true">{tulip_svg("")}</span><h3>{a["zh"]}的这一格还空着。</h3><p>不是每一段时间都需要立刻被填满。等它真的发生时，再如实写下来。</p></div>'
+            rows = f'<div class="empty-state axis-empty"><span class="empty-creeper" aria-hidden="true">{creeper_svg("")}</span><h3>{a["zh"]}的这一格还空着。</h3><p>不是每一段时间都需要立刻被填满。等它真的发生时，再如实写下来。</p></div>'
         sections.append(f'''
     <section class="axis-section axis-section-{axis}" id="{axis}" aria-labelledby="axis-{axis}-title">
       <header class="axis-head">
@@ -694,7 +692,7 @@ def render_intj(site: Dict[str, Any], posts: Sequence[Post]) -> str:
       </div>
       {''.join(sections)}
       <aside class="archive-epilogue">
-        <div class="epilogue-flower" aria-hidden="true">{tulip_svg("")}</div>
+        <div class="epilogue-flower" aria-hidden="true">{creeper_svg("")}</div>
         <div><p class="epilogue-quote">“把已经发生的写准确，<br>让正在发生的被看见。”</p><span class="epilogue-label">INTJ ARCHIVE · 编辑手记</span></div>
         <a class="text-link" href="notes.html"><span>回到日常手记</span>{icon("arrow-right", "", 18)}</a>
       </aside>
@@ -727,7 +725,7 @@ def render_about(site: Dict[str, Any], posts: Sequence[Post]) -> str:
           <h1>{E(site["aboutTitle"])}</h1>
           <p class="about-lead">{E(site["aboutIntro"])}</p>
           <div class="about-byline">
-            <span class="about-byline-mark" aria-hidden="true">{tulip_svg("")}</span>
+            <span class="about-byline-mark" aria-hidden="true">{creeper_svg("")}</span>
             <div><span class="about-byline-name">{E(site["name"])}</span><span class="about-byline-role">写作者 <i>/</i> INTJ <i>/</i> 长期主义者</span></div>
           </div>
         </div>
@@ -737,7 +735,7 @@ def render_about(site: Dict[str, Any], posts: Sequence[Post]) -> str:
               <source type="image/webp" srcset="assets/img/avatar-320.webp 1x, assets/img/avatar-640.webp 2x">
               <img src="assets/img/avatar-320.webp" width="320" height="320" alt="苦力怕.KULIPA 的像素建筑师头像" loading="lazy">
             </picture>
-            <span class="about-seal" aria-hidden="true">{tulip_svg("")}</span>
+            <span class="about-seal" aria-hidden="true">{creeper_svg("")}</span>
           </div>
           <figcaption><span>苦力怕.KULIPA</span><small>PLANTING THOUGHTS, KEEPING TIME.</small></figcaption>
         </figure>
@@ -764,7 +762,7 @@ def render_about(site: Dict[str, Any], posts: Sequence[Post]) -> str:
       <div class="about-pillars-head"><p class="eyebrow"><span>这座站的样子</span><span class="eyebrow-en">HOW IT WORKS</span></p><h2>一页纸，三段时间，<br>和一朵像素郁金香。</h2></div>
       <div class="pillars-grid">
         <article class="pillar">
-          <span class="pillar-no">A</span><div class="pillar-flower" aria-hidden="true">{tulip_svg("")}</div>
+          <span class="pillar-no">A</span><div class="pillar-flower" aria-hidden="true">{creeper_svg("")}</div>
           <h3>名字与标记</h3>
           <p>苦力怕.KULIPA。站标是一朵用像素方块拼成的郁金香，呼应名字里的“苦力怕”与“KULIPA”。头像是蓝色的像素建筑师，也提醒我：理性是一种建造，不是一堵墙。</p>
         </article>
@@ -785,7 +783,7 @@ def render_about(site: Dict[str, Any], posts: Sequence[Post]) -> str:
 
   <section class="about-closing">
     <div class="shell about-closing-inner">
-      <span class="closing-mark" aria-hidden="true">{tulip_svg("")}</span>
+      <span class="closing-mark" aria-hidden="true">{creeper_svg("")}</span>
       <p>谢谢你路过这里。<br>愿你也能找到一种自己的方式，把时间留下来。</p>
       <div class="about-closing-actions"><a class="button button-solid" href="notes.html"><span>从手记开始读</span>{icon("arrow-right", "", 18)}</a><a class="text-link" href="intj.html"><span>打开 INTJ 档案</span>{icon("arrow-right", "", 18)}</a></div>
     </div>
@@ -827,7 +825,7 @@ def render_article(post: Post, site: Dict[str, Any], siblings: Sequence[Post], *
     if post.sample and site.get("showSampleNotice", True):
         sample_note = f'''
         <aside class="sample-note" aria-label="样稿说明">
-          <span class="sample-note-mark" aria-hidden="true">{tulip_svg("")}</span>
+          <span class="sample-note-mark" aria-hidden="true">{creeper_svg("")}</span>
           <div><strong>样稿说明 <span>EDITOR'S NOTE</span></strong><p>这是一篇初始示例文字，用来展示版式与记录方式。你可以在本地写作台把它改写成自己的故事，或删除它。</p></div>
         </aside>'''
     if post.takeaway:
@@ -865,6 +863,7 @@ def render_article(post: Post, site: Dict[str, Any], siblings: Sequence[Post], *
     neighbors = neighbor(newer, "prev") + neighbor(older, "next")
     neighbors_html = f'<nav class="neighbors" aria-label="相邻文章">{neighbors}</nav>' if neighbors else ""
     reader_card_meta = f'{fmt_date(post.date)} <i>·</i> 约 {post.minutes} 分钟'
+    char_count = len(plain_text(post.body))
 
     head = head_html(
         title=meta_title,
@@ -880,11 +879,12 @@ def render_article(post: Post, site: Dict[str, Any], siblings: Sequence[Post], *
 <div class="reader-bar" role="toolbar" aria-label="专注阅读工具栏">
   <div class="reader-bar-inner">
     <button class="reader-exit" type="button" data-toggle-reader aria-label="退出阅读模式">{icon("arrow-left", "", 20)}<span>退出阅读</span><kbd>Esc</kbd></button>
-    <div class="reader-bar-title"><span class="reader-bar-flower" aria-hidden="true">{tulip_svg("")}</span><span class="reader-bar-text">{E(post.title)}</span></div>
+    <div class="reader-bar-title"><span class="reader-bar-flower" aria-hidden="true">{creeper_svg("")}</span><span class="reader-bar-text">{E(post.title)}</span></div>
     <div class="reader-bar-actions">
       <span class="reader-percent" data-progress-label>0%</span>
       <button class="reader-care-button" type="button" data-toggle-care aria-pressed="false" title="切换护眼模式">{icon("leaf", "", 18)}<span>护眼</span></button>
       <button class="reader-aa-button" type="button" data-toggle-appearance aria-haspopup="dialog" aria-expanded="false" aria-controls="appearance-panel" aria-label="阅读外观与字号设置" title="阅读外观与字号">Aa</button>
+      <button class="reader-export-button" type="button" data-export-images title="把本文导出为分页图片（ZIP）">{icon("download", "", 16)}<span>导出</span></button>
     </div>
   </div>
   <div class="reader-progress-track" aria-hidden="true"><span class="reader-progress-fill" data-progress-fill></span></div>
@@ -900,11 +900,12 @@ def render_article(post: Post, site: Dict[str, Any], siblings: Sequence[Post], *
       <div class="article-byline">
         <div class="article-author">
           <img class="article-avatar" src="{root}assets/img/avatar-160.webp" width="44" height="44" alt="">
-          <div class="article-author-text"><span class="article-author-name">{E(site["name"])}</span><span class="article-meta-line"><time datetime="{E(post.date)}">{fmt_date(post.date)}</time><i>·</i><span>约 {post.minutes} 分钟</span>{updated_meta}</span></div>
+          <div class="article-author-text"><span class="article-author-name">{E(site["name"])}</span><span class="article-meta-line"><time datetime="{E(post.date)}">{fmt_date(post.date)}</time><i>·</i><span>约 {post.minutes} 分钟</span><i>·</i><span>约 {char_count} 字</span>{updated_meta}</span></div>
         </div>
         <div class="article-actions">
           <button class="button reader-enter" type="button" data-toggle-reader aria-label="进入专注阅读模式" title="专注阅读（R）">{icon("book-open", "", 19)}<span>专注阅读</span><kbd>R</kbd></button>
           <button class="button care-toggle" type="button" data-toggle-care aria-pressed="false" title="切换护眼模式">{icon("leaf", "", 19)}<span>护眼</span></button>
+          <button class="button export-images" type="button" data-export-images title="把本文导出为分页图片（ZIP）">{icon("download", "", 19)}<span>导出图片</span></button>
         </div>
       </div>
       {tags}
@@ -913,10 +914,10 @@ def render_article(post: Post, site: Dict[str, Any], siblings: Sequence[Post], *
       {sample_note}
       <div class="prose article-prose">{body_html}</div>
       {takeaway}
-      <div class="article-end" aria-label="正文结束"><span class="article-end-line"></span><span class="article-end-flower">{tulip_svg("")}</span><span class="article-end-word">完</span><span class="article-end-line"></span></div>
+      <div class="article-end" aria-label="正文结束"><span class="article-end-line"></span><span class="article-end-flower">{creeper_svg("")}</span><span class="article-end-word">完</span><span class="article-end-line"></span></div>
       <div class="article-signature"><span>{E(site["name"])}</span><small>写于 {fmt_date(post.date)} · 收录于 {section_name}</small></div>
       <div class="reader-finish">
-        <span class="reader-finish-flower" aria-hidden="true">{tulip_svg("")}</span>
+        <span class="reader-finish-flower" aria-hidden="true">{creeper_svg("")}</span>
         <p class="reader-finish-title">读到这里，先停一停。</p>
         <p class="reader-finish-text">如果有一句话让你多想了一会儿，那这次阅读就已经值得。</p>
         <button class="button button-solid reader-finish-button" type="button" data-toggle-reader>{icon("book-open", "", 18)}<span>合上这篇 · 退出阅读</span></button>
@@ -954,7 +955,7 @@ def render_404(site: Dict[str, Any]) -> str:
     ) + header_html("", root, site) + f'''
 <main id="main" class="notfound-main">
   <div class="shell notfound-inner">
-    <div class="notfound-flower" aria-hidden="true">{tulip_svg("")}</div>
+    <div class="notfound-flower" aria-hidden="true">{creeper_svg("")}</div>
     <p class="eyebrow"><span>404 <span class="eyebrow-slash">/</span></span><span class="eyebrow-en">A QUIET DETOUR</span></p>
     <h1>这一页，走丢了。</h1>
     <p>也许它从未被写下，也许只是换了一个地址。<br>不妨回到开头，从另一段文字重新读起。</p>

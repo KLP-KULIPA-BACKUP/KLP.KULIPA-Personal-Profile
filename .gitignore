@@ -22,3 +22,15 @@ tests/_shots/
 
 # Raw source dump (keep it out of the published repo)
 .moments_texts.txt
+
+# One-off analysis / conversion scripts and their scratch dumps
+tests/_export_dump.txt
+tests/_long_items.txt
+tests/_new_items.txt
+tests/change_logo_to_creeper.py
+tests/dump_long.py
+tests/find_new.py
+tests/fix_creeper_sizes.py
+tests/inspect_export.py
+tests/recolor_brand.py
+tests/recolor_studio.py

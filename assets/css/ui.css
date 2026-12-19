@@ -32,15 +32,15 @@ body.search-open { overflow: hidden; }
 .theme-swatch i:first-child { width: 50%; }
 .theme-swatch i:nth-child(2) { width: 86%; }
 .theme-swatch i:nth-child(3) { width: 66%; }
-.swatch-paper { background: #f4f0e6; }
-.swatch-paper i { background: #33433a; }
-.swatch-paper i:first-child { background: #a24c34; }
-.swatch-care { background: #e6e3d2; }
-.swatch-care i { background: #3a4b40; }
-.swatch-care i:first-child { background: #8d4932; }
-.swatch-night { background: #161d1b; border-color: rgba(240, 232, 217, 0.14); }
-.swatch-night i { background: #ded8ca; }
-.swatch-night i:first-child { background: #e59b80; }
+.swatch-paper { background: #f3f6fb; }
+.swatch-paper i { background: #314153; }
+.swatch-paper i:first-child { background: #2f6fbf; }
+.swatch-care { background: #e8eef4; }
+.swatch-care i { background: #2f4151; }
+.swatch-care i:first-child { background: #2d7a9e; }
+.swatch-night { background: #0f1722; border-color: rgba(228, 237, 245, 0.14); }
+.swatch-night i { background: #c3d1e0; }
+.swatch-night i:first-child { background: #7fb6e8; }
 .theme-name { font-family: var(--serif); font-size: 14px; font-weight: 600; line-height: 1.45; letter-spacing: 0.035em; color: var(--ink); }
 .theme-option small { font-family: var(--sans); font-size: 9.5px; font-weight: 500; line-height: 1.5; letter-spacing: 0.06em; color: var(--muted); }
 .theme-option[aria-checked="true"] small { color: var(--accent-deep); }
@@ -102,7 +102,7 @@ body.search-open { overflow: hidden; }
 .search-result-meta { flex: none; padding-top: 4px; font-family: var(--sans); font-size: 10.5px; font-weight: 480; letter-spacing: 0.045em; line-height: 1.7; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .search-empty { padding: 38px 20px 45px; text-align: center; color: var(--muted); }
 .search-empty-mark { display: inline-flex; margin-bottom: 12px; opacity: 0.8; }
-.search-empty-mark .tulip { width: 30px; height: 38px; }
+.search-empty-mark .creeper { width: 30px; height: 30px; }
 .search-empty strong { display: block; margin-bottom: 5px; color: var(--ink); font-family: var(--serif); font-size: 20px; font-weight: 560; letter-spacing: 0.02em; line-height: 1.6; }
 .search-empty p { margin: 0 auto; max-width: 28em; font-size: 12.8px; line-height: 1.85; }
 .search-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; padding: 11px 22px; border-top: 1px solid var(--line); background: var(--page); font-family: var(--sans); font-size: 10.5px; font-weight: 460; letter-spacing: 0.035em; line-height: 1.8; color: var(--muted); }
@@ -129,7 +129,7 @@ html[data-reader="on"][data-page="article"] .reader-bar {
 .reader-exit kbd { margin-left: 2px; padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-family: var(--sans); font-size: 9px; font-weight: 540; letter-spacing: 0.05em; line-height: 1.4; }
 .reader-bar-title { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-start; gap: 9px; }
 .reader-bar-flower { flex: none; display: inline-flex; }
-.reader-bar-flower .tulip { width: 17px; height: 22px; }
+.reader-bar-flower .creeper { width: 17px; height: 17px; }
 .reader-bar-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--serif); font-size: 14px; font-weight: 520; letter-spacing: 0.04em; line-height: 1.6; color: var(--ink-soft); }
 .reader-bar-actions { flex: none; display: flex; align-items: center; gap: 7px; }
 .reader-percent { min-width: 39px; padding-right: 6px; text-align: right; font-family: var(--serif-display); font-style: italic; font-size: 16px; line-height: 1; letter-spacing: 0.025em; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -156,7 +156,7 @@ html[data-reader="on"][data-page="article"] .article-end,
 html[data-reader="on"][data-page="article"] .article-signature { display: none !important; }
 html[data-reader="on"][data-page="article"] .reader-finish { display: flex; flex-direction: column; align-items: center; margin-top: clamp(48px, 5.5vw, 72px); padding-top: clamp(34px, 4vw, 46px); border-top: 1px solid var(--line); text-align: center; }
 .reader-finish-flower { display: inline-flex; margin-bottom: 17px; }
-.reader-finish-flower .tulip { width: 33px; height: 42px; }
+.reader-finish-flower .creeper { width: 33px; height: 33px; }
 .reader-finish-title { margin: 0 0 8px; font-family: var(--serif); font-size: clamp(23px, 2.5vw, 31px); font-weight: 520; line-height: 1.6; letter-spacing: -0.01em; color: var(--ink); }
 .reader-finish-text { margin: 0 0 25px; max-width: 29em; color: var(--muted); font-size: 14px; line-height: 1.9; letter-spacing: 0.02em; }
 .reader-finish-button { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); box-shadow: none; min-height: 42px; padding: 4px 19px; font-size: 12.8px; font-weight: 560; }

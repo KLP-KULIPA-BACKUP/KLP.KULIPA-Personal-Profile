@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Build the published KULIPA journal into a plain static folder.
 
-    python build.py                 # -> ./dist
+    python build.py                 # -> ./dist/docs
     python build.py --output site   # a different local folder
 
-Only Markdown, JSON, CSS, JS, images and fonts end up in the output. There is
-no database, remote request, package download or frontend framework at build
-time. Drafts are never included. A failed build leaves the previous output
-untouched.
+The website itself is written to the ``docs`` sub-folder inside the output, so
+the whole output folder can be pushed to GitHub and served straight from
+``/docs``. Only Markdown, JSON, CSS, JS, images and fonts end up in the output.
+There is no database, remote request, package download or frontend framework at
+build time. Drafts are never included. A failed build leaves the previous
+output untouched.
 """
 from __future__ import annotations
 
@@ -29,7 +31,7 @@ from kulipa.content_store import ContentError, Post, load_posts, load_site, publ
 from kulipa.renderer import render_404, render_about, render_article, render_home, render_intj, render_notes
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_OUTPUT_NAME = "dist"
+DEFAULT_OUTPUT_NAME = "dist/docs"
 ASSET_DIRS = ("css", "fonts", "img", "js")
 STATIC_DIRS = ("assets", "content", "kulipa", "studio_ui", "tests", ".git")
 
@@ -143,7 +145,7 @@ def _guard_output(root: Path, output: Path) -> None:
     root_resolved = root.resolve()
     output_resolved = output.resolve()
     if output_resolved == root_resolved or output_resolved in root_resolved.parents:
-        raise BuildError("输出目录不能是项目根目录或它的上级；请使用默认的 dist，或一个独立的目录。")
+        raise BuildError("输出目录不能是项目根目录或它的上级；请使用默认的 dist/docs，或一个独立的目录。")
     for name in STATIC_DIRS:
         protected = (root_resolved / name).resolve()
         if output_resolved == protected or protected in output_resolved.parents:
@@ -231,7 +233,7 @@ def build_site(
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="把 KULIPA 手记构建成可部署的静态网页。")
-    parser.add_argument("--output", "-o", type=Path, default=None, help="输出目录（默认：项目里的 dist）")
+    parser.add_argument("--output", "-o", type=Path, default=None, help="输出目录（默认：项目里的 dist/docs）")
     parser.add_argument("--site-url", default=None, help="覆盖站点网址，例如 https://name.github.io")
     parser.add_argument("--quiet", "-q", action="store_true", help="只输出必要信息")
     args = parser.parse_args(argv)
@@ -243,7 +245,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not args.quiet:
         print(f"已构建 {result.posts} 篇已发布文字（另有 {result.drafts} 篇草稿未公开）。")
         print(f"输出目录：{result.output}")
-        print("本地预览：python -m http.server 8787 --directory dist")
+        print("本地预览：python -m http.server 8787 --directory dist/docs")
     return 0
 
 

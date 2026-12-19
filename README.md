@@ -12,11 +12,12 @@ content/
   posts/*.md         文章正文（front matter + Markdown）
 assets/              样式、脚本、字体、图片
 kulipa/              内容模型、Markdown 渲染、页面渲染（Python）
-build.py             生成静态网页到 dist/
+build.py             生成静态网页到 dist/docs/
 studio.py            本地写作台（浏览器里写字、预览、一键发布）
 publish.py           安全的 Git 提交与推送
 studio_ui/           写作台界面
-dist/                构建产物，提交到仓库即可被 GitHub Pages 直接使用
+dist/                构建产物
+  docs/              网页本体（提交到仓库，供 GitHub Pages 从 /docs 直接访问）
 ```
 
 ## 快速开始：本地写作台（推荐）
@@ -46,16 +47,18 @@ python studio.py
 2. **分支**，默认 `main`；
 3. **提交署名**和**邮箱**（用你在 GitHub 验证过的邮箱，否则推送可能失败）。
 
-填好后连接。之后每次改完文字，点「发布到 GitHub」即可，它会自动：构建 → 提交 → 推送。仓库里的 `dist/` 会同步更新，GitHub Pages 随即生效。
+填好后连接。之后每次改完文字，点「发布到 GitHub」即可，它会自动：构建 → 提交 → 推送。仓库里的 `dist/docs/` 会同步更新，GitHub Pages 随即生效。
 
 > 首次推送如果被拒绝，通常是 GitHub 登录没通过。在终端执行 `gh auth login`，或打开 Git Credential Manager 登录一次，再回来重试即可。
+
+仓库里已经放了一个 GitHub Actions 工作流：每次推送到 `main`，都会自动构建 `dist/docs/` 并部署到 GitHub Pages。第一次需要到仓库的 **Settings → Pages** 把站点来源设为 **GitHub Actions**（或选 `/docs` 分支）即可。
 
 ## 不用写作台，用命令行
 
 ```powershell
-python build.py                  # 生成到 dist/
+python build.py                  # 生成到 dist/docs/
 python build.py --site-url https://你的名字.github.io
-python -m http.server 8787 --directory dist   # 本地预览成品
+python -m http.server 8787 --directory dist/docs   # 本地预览成品
 ```
 
 构建成功后，把项目推送到仓库即可上线。

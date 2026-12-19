@@ -11,8 +11,8 @@
   var body = doc.body;
   var STORE = { theme: 'kulipa:theme', font: 'kulipa:font', reader: 'kulipa:reader' };
   var THEMES = ['paper', 'care', 'night'];
-  var THEME_LABELS = { paper: '纸白', care: '护眼', night: '夜墨' };
-  var THEME_COLORS = { paper: '#F4F0E6', care: '#E6E3D2', night: '#161D1B' };
+  var THEME_LABELS = { paper: '天青', care: '护眼', night: '夜墨' };
+  var THEME_COLORS = { paper: '#F3F6FB', care: '#E8EEF4', night: '#0F1722' };
   var FONT_LABELS = { '-1': '小一号', '0': '标准', '1': '舒适', '2': '舒展', '3': '大号', '4': '特大号' };
   var FONT_SIZES = { '-1': 16.5, '0': 18, '1': 19.5, '2': 21, '3': 23, '4': 25 };
   var isArticle = html.dataset.page === 'article';
