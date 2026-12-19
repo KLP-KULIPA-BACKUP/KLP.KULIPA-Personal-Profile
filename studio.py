@@ -62,7 +62,7 @@ def _post_json(post: Post) -> Dict[str, Any]:
         "date": post.date, "updated": post.updated, "tags": list(post.tags),
         "summary": post.summary, "takeaway": post.takeaway, "status": post.status,
         "featured": post.featured, "sample": post.sample, "body": post.body,
-        "excerpt": post.excerpt, "minutes": post.minutes, "url": post.url,
+        "excerpt": post.excerpt, "minutes": post.minutes, "url": post.href,
         "plain": post.plain, "is_intj": post.is_intj,
     }
 

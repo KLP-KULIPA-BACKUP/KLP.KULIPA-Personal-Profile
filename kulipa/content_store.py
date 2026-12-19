@@ -90,6 +90,12 @@ class Post:
         return f"notes/{self.slug}/"
 
     @property
+    def href(self) -> str:
+        # Direct, file-addressable link so one click opens the article page
+        # without landing on a directory listing first.
+        return f"notes/{self.slug}/index.html"
+
+    @property
     def excerpt(self) -> str:
         if self.summary.strip():
             return self.summary.strip()

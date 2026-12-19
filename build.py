@@ -71,7 +71,7 @@ def search_index(site: Dict[str, Any], posts: Iterable[Post], generated_at: str)
     for post in posts:
         items.append({
             "title": post.title,
-            "url": post.url,
+            "url": post.href,
             "summary": post.excerpt,
             "body": post.plain,
             "column": post.column,

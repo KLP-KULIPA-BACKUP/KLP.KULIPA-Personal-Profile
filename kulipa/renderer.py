@@ -356,7 +356,7 @@ def category_label(post: Post) -> str:
 
 
 def entry_row_html(post: Post, root: str, index: int, index_prefix: str = "") -> str:
-    href = root + post.url
+    href = root + post.href
     sample = sample_badge() if post.sample else ""
     if post.is_intj:
         axis = AXIS_META[post.axis]
@@ -388,7 +388,7 @@ def entry_row_html(post: Post, root: str, index: int, index_prefix: str = "") ->
 
 
 def side_entry_html(post: Post, root: str) -> str:
-    href = root + post.url
+    href = root + post.href
     sample = sample_badge() if post.sample else ""
     return f'''
 <a class="side-entry" href="{href}" data-post="{E(post.slug)}">
@@ -438,11 +438,11 @@ def render_home(site: Dict[str, Any], posts: Sequence[Post]) -> str:
           <div class="feature-flags">{feature_pin}{feature_sample}</div>
           <div class="feature-meta"><time datetime="{E(featured.date)}">{fmt_date(featured.date)}</time><span>阅读约 {featured.minutes} 分钟</span></div>
         </div>
-        <h3 class="feature-title"><a href="{featured.url}">{E(featured.title)}</a></h3>
+        <h3 class="feature-title"><a href="{featured.href}">{E(featured.title)}</a></h3>
         <p class="feature-summary">{E(featured.excerpt)}</p>
         <div class="feature-foot">
           {tag_list(featured)}
-          <a class="feature-read" href="{featured.url}"><span>阅读全文</span>{icon("arrow-right", "", 20)}</a>
+          <a class="feature-read" href="{featured.href}"><span>阅读全文</span>{icon("arrow-right", "", 20)}</a>
         </div>
       </article>'''
     else:
@@ -819,7 +819,7 @@ def render_article(post: Post, site: Dict[str, Any], siblings: Sequence[Post], *
         category_kicker = '<span class="entry-kind">手记 <span>NOTES</span></span>'
     meta_title = f"{post.title} — {section_name} — {site['name']}"
     description = post.excerpt
-    canonical_path = post.url
+    canonical_path = post.href
     sample_meta = sample_badge() if post.sample else ""
     updated_meta = f'<span class="article-updated">更新于 {fmt_date(post.updated)}</span>' if post.updated and post.updated != post.date else ""
     tags = tag_list(post, "article-tags")
@@ -857,7 +857,7 @@ def render_article(post: Post, site: Dict[str, Any], siblings: Sequence[Post], *
         hint = "更近的记录" if is_prev else "更早的记录"
         arrow = icon("arrow-left" if is_prev else "arrow-right", "", 20)
         return f'''
-          <a class="neighbor neighbor-{direction}" href="{root}{p.url}">
+          <a class="neighbor neighbor-{direction}" href="{root}{p.href}">
             <span class="neighbor-arrow" aria-hidden="true">{arrow}</span>
             <span class="neighbor-copy"><span class="neighbor-label">{label} <i>·</i> {hint}</span><span class="neighbor-title">{E(p.title)}</span></span>
           </a>'''
